@@ -1,0 +1,29 @@
+{
+  "data": {
+    "dataset_path": "E:/pythonproject/MST-AGC/data/processed_data/dataset_annual_abs_02_monthly_climate_monthly_ndvi_daily_climate.pkl"
+  },
+  "model": {
+    "type": "cnn_transformer",
+    "hidden_dim": 384,
+    "cnn_hidden_dims": [768, 1152],
+    "transformer_d_model": 1536,
+    "nhead": 4,
+    "num_encoder_layers": 1
+  },
+  "training": {
+        "lr": 0.0008230889204270851,
+        "dropout": 0.3,
+        "weight_decay": 0.00019365637427342004,
+        "batch_size": 128,
+        "num_workers": 0,
+        "epochs": 200,
+        "patience": 40,
+        "delta": 0.001,
+        "lr_patience": 7,
+        "lr_factor": 0.3
+    },
+  "system": {
+    "output_dir": "results/exp_cnn_transformer",
+    "seed": 42
+  }
+}

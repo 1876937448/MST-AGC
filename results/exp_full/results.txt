@@ -1,0 +1,610 @@
+训练结果总结
+==================================================
+
+配置:
+  system: {'output_dir': '/data/rhq/AgroGNN_prediction/results/exp_simplified_encoder/results/exp_20250906_full', 'gpu': -1, 'seed': 42, 'log_interval': 100, 'save_interval': 5}
+  data: {'dataset_path': '/data/rhq/AgroGNN_prediction/data/processed_data/dataset_annual_climate_annual_agri_inputs_annual_ndvi_monthly_climate_monthly_ndvi_daily_climate.pkl', 'augmentation': 'weather_perturb', 'hist_len': 3, 'cv_type': 'leave_one_year_out', 'cv_folds': 5}
+  model: {'type': 'basic_gcn', 'hidden_dim': 128, 'num_gnn_layers': 4, 'topk': 15, 'use_gat': False, 'temporal_encoder': 'simplified', 'graph_learner': True, 'fixed_graph': False, 'ema_update': True, 'county_adapter': True, 'gnn_type': 'gcn'}
+  training: {'epochs': 200, 'batch_size': 32, 'optimizer': 'adamw', 'lr': 0.0003, 'weight_decay': 0.001, 'patience': 15, 'min_delta': 0.0005, 'lr_factor': 0.5, 'lr_patience': 10, 'ema_alpha': 0.1, 'num_workers': 4, 'scheduler': 'cosine'}
+
+训练指标:
+  最终训练损失: 0.010143
+  最终验证损失: 0.023636
+
+总测试指标:
+  MSE: 208332.6190
+  RMSE: 456.4347
+  MAE: 341.1801
+  R2: 0.9054
+  PEARSON: 0.9558
+  MAPE: 6.1362
+  MAX_PRED: 9521.7039
+  MIN_PRED: 2830.7037
+  MEDIAN_PRED: 5705.7712
+  STD_PRED: 1552.2895
+  MAX_TARGET: 10530.0000
+  MIN_TARGET: 2938.0000
+  MEDIAN_TARGET: 5667.5000
+  STD_TARGET: 1484.1457
+  NUM_SAMPLES: 82.0000
+  AE_10: 52.5026
+  AE_25: 129.1946
+  AE_50: 243.2878
+  AE_75: 474.9270
+  AE_90: 744.8857
+
+分区县测试指标:
+
+区县 0:
+    RMSE: 547.1947
+    R2: NaN
+    MAE: 547.1947
+    PEARSON: NaN
+    MAPE: 13.3332
+
+区县 1:
+    RMSE: 995.3398
+    R2: NaN
+    MAE: 995.3398
+    PEARSON: NaN
+    MAPE: 17.2742
+
+区县 2:
+    RMSE: 1130.7483
+    R2: NaN
+    MAE: 1130.7483
+    PEARSON: NaN
+    MAPE: 24.7374
+
+区县 3:
+    RMSE: 87.2555
+    R2: NaN
+    MAE: 87.2555
+    PEARSON: NaN
+    MAPE: 1.3811
+
+区县 4:
+    RMSE: 502.3311
+    R2: NaN
+    MAE: 502.3311
+    PEARSON: NaN
+    MAPE: 7.7068
+
+区县 5:
+    RMSE: 292.7915
+    R2: NaN
+    MAE: 292.7915
+    PEARSON: NaN
+    MAPE: 4.1732
+
+区县 6:
+    RMSE: 530.2423
+    R2: NaN
+    MAE: 530.2423
+    PEARSON: NaN
+    MAPE: 8.1941
+
+区县 7:
+    RMSE: 189.4184
+    R2: NaN
+    MAE: 189.4184
+    PEARSON: NaN
+    MAPE: 3.0062
+
+区县 8:
+    RMSE: 84.4068
+    R2: NaN
+    MAE: 84.4068
+    PEARSON: NaN
+    MAPE: 1.3890
+
+区县 9:
+    RMSE: 207.3547
+    R2: NaN
+    MAE: 207.3547
+    PEARSON: NaN
+    MAPE: 2.6625
+
+区县 10:
+    RMSE: 252.0801
+    R2: NaN
+    MAE: 252.0801
+    PEARSON: NaN
+    MAPE: 3.3125
+
+区县 11:
+    RMSE: 42.8607
+    R2: NaN
+    MAE: 42.8607
+    PEARSON: NaN
+    MAPE: 0.9527
+
+区县 12:
+    RMSE: 218.8091
+    R2: NaN
+    MAE: 218.8091
+    PEARSON: NaN
+    MAPE: 2.9237
+
+区县 13:
+    RMSE: 333.7376
+    R2: NaN
+    MAE: 333.7376
+    PEARSON: NaN
+    MAPE: 3.8207
+
+区县 14:
+    RMSE: 288.0730
+    R2: NaN
+    MAE: 288.0730
+    PEARSON: NaN
+    MAPE: 3.4492
+
+区县 15:
+    RMSE: 471.7805
+    R2: NaN
+    MAE: 471.7805
+    PEARSON: NaN
+    MAPE: 5.8273
+
+区县 16:
+    RMSE: 139.2060
+    R2: NaN
+    MAE: 139.2060
+    PEARSON: NaN
+    MAPE: 2.3800
+
+区县 17:
+    RMSE: 18.6473
+    R2: NaN
+    MAE: 18.6473
+    PEARSON: NaN
+    MAPE: 0.2991
+
+区县 18:
+    RMSE: 326.7037
+    R2: NaN
+    MAE: 326.7037
+    PEARSON: NaN
+    MAPE: 3.5531
+
+区县 19:
+    RMSE: 1289.3152
+    R2: NaN
+    MAE: 1289.3152
+    PEARSON: NaN
+    MAPE: 12.2442
+
+区县 20:
+    RMSE: 102.5988
+    R2: NaN
+    MAE: 102.5988
+    PEARSON: NaN
+    MAPE: 1.3571
+
+区县 21:
+    RMSE: 1176.1114
+    R2: NaN
+    MAE: 1176.1114
+    PEARSON: NaN
+    MAPE: 17.6992
+
+区县 22:
+    RMSE: 885.6551
+    R2: NaN
+    MAE: 885.6551
+    PEARSON: NaN
+    MAPE: 14.5428
+
+区县 23:
+    RMSE: 477.4280
+    R2: NaN
+    MAE: 477.4280
+    PEARSON: NaN
+    MAPE: 6.6587
+
+区县 24:
+    RMSE: 1337.4084
+    R2: NaN
+    MAE: 1337.4084
+    PEARSON: NaN
+    MAPE: 22.9205
+
+区县 25:
+    RMSE: 449.4545
+    R2: NaN
+    MAE: 449.4545
+    PEARSON: NaN
+    MAPE: 8.1868
+
+区县 26:
+    RMSE: 475.9758
+    R2: NaN
+    MAE: 475.9758
+    PEARSON: NaN
+    MAPE: 5.7743
+
+区县 27:
+    RMSE: 277.9511
+    R2: NaN
+    MAE: 277.9511
+    PEARSON: NaN
+    MAPE: 5.2503
+
+区县 28:
+    RMSE: 25.3360
+    R2: NaN
+    MAE: 25.3360
+    PEARSON: NaN
+    MAPE: 0.4568
+
+区县 29:
+    RMSE: 59.3856
+    R2: NaN
+    MAE: 59.3856
+    PEARSON: NaN
+    MAPE: 1.3165
+
+区县 30:
+    RMSE: 6.3354
+    R2: NaN
+    MAE: 6.3354
+    PEARSON: NaN
+    MAPE: 0.1722
+
+区县 31:
+    RMSE: 881.4342
+    R2: NaN
+    MAE: 881.4342
+    PEARSON: NaN
+    MAPE: 16.7097
+
+区县 32:
+    RMSE: 530.5211
+    R2: NaN
+    MAE: 530.5211
+    PEARSON: NaN
+    MAPE: 12.2948
+
+区县 33:
+    RMSE: 769.6547
+    R2: NaN
+    MAE: 769.6547
+    PEARSON: NaN
+    MAPE: 15.8365
+
+区县 34:
+    RMSE: 222.9002
+    R2: NaN
+    MAE: 222.9002
+    PEARSON: NaN
+    MAPE: 3.7237
+
+区县 35:
+    RMSE: 170.4533
+    R2: NaN
+    MAE: 170.4533
+    PEARSON: NaN
+    MAPE: 2.8910
+
+区县 36:
+    RMSE: 93.3298
+    R2: NaN
+    MAE: 93.3298
+    PEARSON: NaN
+    MAPE: 1.6735
+
+区县 37:
+    RMSE: 389.8286
+    R2: NaN
+    MAE: 389.8286
+    PEARSON: NaN
+    MAPE: 6.8704
+
+区县 38:
+    RMSE: 428.0468
+    R2: NaN
+    MAE: 428.0468
+    PEARSON: NaN
+    MAPE: 10.2453
+
+区县 39:
+    RMSE: 169.2963
+    R2: NaN
+    MAE: 169.2963
+    PEARSON: NaN
+    MAPE: 5.6432
+
+区县 40:
+    RMSE: 100.6887
+    R2: NaN
+    MAE: 100.6887
+    PEARSON: NaN
+    MAPE: 1.9464
+
+区县 41:
+    RMSE: 54.3361
+    R2: NaN
+    MAE: 54.3361
+    PEARSON: NaN
+    MAPE: 1.2120
+
+区县 42:
+    RMSE: 215.1164
+    R2: NaN
+    MAE: 215.1164
+    PEARSON: NaN
+    MAPE: 4.1305
+
+区县 43:
+    RMSE: 249.8173
+    R2: NaN
+    MAE: 249.8173
+    PEARSON: NaN
+    MAPE: 6.0009
+
+区县 44:
+    RMSE: 52.2989
+    R2: NaN
+    MAE: 52.2989
+    PEARSON: NaN
+    MAPE: 1.7801
+
+区县 45:
+    RMSE: 150.9618
+    R2: NaN
+    MAE: 150.9618
+    PEARSON: NaN
+    MAPE: 4.3034
+
+区县 46:
+    RMSE: 29.4142
+    R2: NaN
+    MAE: 29.4142
+    PEARSON: NaN
+    MAPE: 0.7074
+
+区县 47:
+    RMSE: 126.3214
+    R2: NaN
+    MAE: 126.3214
+    PEARSON: NaN
+    MAPE: 3.3614
+
+区县 48:
+    RMSE: 422.7683
+    R2: NaN
+    MAE: 422.7683
+    PEARSON: NaN
+    MAPE: 6.7904
+
+区县 49:
+    RMSE: 435.2393
+    R2: NaN
+    MAE: 435.2393
+    PEARSON: NaN
+    MAPE: 6.9538
+
+区县 50:
+    RMSE: 54.5452
+    R2: NaN
+    MAE: 54.5452
+    PEARSON: NaN
+    MAPE: 0.9501
+
+区县 51:
+    RMSE: 163.5456
+    R2: NaN
+    MAE: 163.5456
+    PEARSON: NaN
+    MAPE: 2.9580
+
+区县 52:
+    RMSE: 137.8142
+    R2: NaN
+    MAE: 137.8142
+    PEARSON: NaN
+    MAPE: 2.0459
+
+区县 53:
+    RMSE: 61.1185
+    R2: NaN
+    MAE: 61.1185
+    PEARSON: NaN
+    MAPE: 0.8528
+
+区县 54:
+    RMSE: 157.6049
+    R2: NaN
+    MAE: 157.6049
+    PEARSON: NaN
+    MAPE: 2.8114
+
+区县 55:
+    RMSE: 592.0461
+    R2: NaN
+    MAE: 592.0461
+    PEARSON: NaN
+    MAPE: 10.7061
+
+区县 56:
+    RMSE: 197.3716
+    R2: NaN
+    MAE: 197.3716
+    PEARSON: NaN
+    MAPE: 3.6262
+
+区县 57:
+    RMSE: 203.2161
+    R2: NaN
+    MAE: 203.2161
+    PEARSON: NaN
+    MAPE: 3.4461
+
+区县 58:
+    RMSE: 196.5812
+    R2: NaN
+    MAE: 196.5812
+    PEARSON: NaN
+    MAPE: 4.0980
+
+区县 59:
+    RMSE: 419.3127
+    R2: NaN
+    MAE: 419.3127
+    PEARSON: NaN
+    MAPE: 7.8318
+
+区县 60:
+    RMSE: 684.6060
+    R2: NaN
+    MAE: 684.6060
+    PEARSON: NaN
+    MAPE: 14.1243
+
+区县 61:
+    RMSE: 42.7992
+    R2: NaN
+    MAE: 42.7992
+    PEARSON: NaN
+    MAPE: 0.5131
+
+区县 62:
+    RMSE: 157.0976
+    R2: NaN
+    MAE: 157.0976
+    PEARSON: NaN
+    MAPE: 3.0629
+
+区县 63:
+    RMSE: 466.9727
+    R2: NaN
+    MAE: 466.9727
+    PEARSON: NaN
+    MAPE: 6.1549
+
+区县 64:
+    RMSE: 236.7582
+    R2: NaN
+    MAE: 236.7582
+    PEARSON: NaN
+    MAPE: 3.6124
+
+区县 65:
+    RMSE: 531.0063
+    R2: NaN
+    MAE: 531.0063
+    PEARSON: NaN
+    MAPE: 6.8095
+
+区县 66:
+    RMSE: 18.9672
+    R2: NaN
+    MAE: 18.9672
+    PEARSON: NaN
+    MAPE: 0.3113
+
+区县 67:
+    RMSE: 201.2314
+    R2: NaN
+    MAE: 201.2314
+    PEARSON: NaN
+    MAPE: 3.3872
+
+区县 68:
+    RMSE: 54.3821
+    R2: NaN
+    MAE: 54.3821
+    PEARSON: NaN
+    MAPE: 1.1011
+
+区县 69:
+    RMSE: 155.3263
+    R2: NaN
+    MAE: 155.3263
+    PEARSON: NaN
+    MAPE: 2.6331
+
+区县 70:
+    RMSE: 208.5359
+    R2: NaN
+    MAE: 208.5359
+    PEARSON: NaN
+    MAPE: 2.6794
+
+区县 71:
+    RMSE: 293.5618
+    R2: NaN
+    MAE: 293.5618
+    PEARSON: NaN
+    MAPE: 6.3652
+
+区县 72:
+    RMSE: 263.8428
+    R2: NaN
+    MAE: 263.8428
+    PEARSON: NaN
+    MAPE: 5.2143
+
+区县 73:
+    RMSE: 22.8863
+    R2: NaN
+    MAE: 22.8863
+    PEARSON: NaN
+    MAPE: 0.3584
+
+区县 74:
+    RMSE: 270.7661
+    R2: NaN
+    MAE: 270.7661
+    PEARSON: NaN
+    MAPE: 5.3745
+
+区县 75:
+    RMSE: 459.2629
+    R2: NaN
+    MAE: 459.2629
+    PEARSON: NaN
+    MAPE: 11.4245
+
+区县 76:
+    RMSE: 87.6365
+    R2: NaN
+    MAE: 87.6365
+    PEARSON: NaN
+    MAPE: 2.2170
+
+区县 77:
+    RMSE: 636.1154
+    R2: NaN
+    MAE: 636.1154
+    PEARSON: NaN
+    MAPE: 11.2368
+
+区县 78:
+    RMSE: 500.3705
+    R2: NaN
+    MAE: 500.3705
+    PEARSON: NaN
+    MAPE: 14.4658
+
+区县 79:
+    RMSE: 682.2166
+    R2: NaN
+    MAE: 682.2166
+    PEARSON: NaN
+    MAPE: 12.3747
+
+区县 80:
+    RMSE: 751.5834
+    R2: NaN
+    MAE: 751.5834
+    PEARSON: NaN
+    MAPE: 20.8889
+
+区县 81:
+    RMSE: 353.3252
+    R2: NaN
+    MAE: 353.3252
+    PEARSON: NaN
+    MAPE: 9.5031

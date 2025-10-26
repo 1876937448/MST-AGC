@@ -1,0 +1,47 @@
+{
+  "system": {
+    "output_dir": "E:/pythonproject/MST-AGC/results/exp_simplified_encoder/ablation/no_temporal_encoder",
+    "gpu": -1,
+    "seed": 42,
+    "log_interval": 100,
+    "save_interval": 5
+  },
+  "data": {
+    "dataset_path": "E:/pythonproject/MST-AGC/data/processed_data/dataset_annual_abs_02_monthly_climate_monthly_ndvi_daily_climate.pkl",
+    "augmentation": "weather_perturb",
+    "hist_len": 3,
+    "cv_type": "leave_one_year_out",
+    "cv_folds": 5
+  },
+  "model": {
+    "type": "basic_gcn",
+    "hidden_dim": 128,
+    "num_gnn_layers": 3,
+    "topk": 15,
+    "use_gat": false,
+    "temporal_encoder": false,
+    "graph_learner": true,
+    "fixed_graph": false,
+    "ema_update": true,
+    "county_adapter": true,
+    "gnn_type": "gcn"
+  },
+  "training": {
+    "epochs": 200,
+    "batch_size": 32,
+    "optimizer": "adamw",
+    "lr": 0.0003,
+    "weight_decay": 0.001,
+    "patience": 15,
+    "min_delta": 0.0005,
+    "lr_factor": 0.5,
+    "lr_patience": 10,
+    "ema_alpha": 0.1,
+    "num_workers": 4,
+    "scheduler": "cosine"
+  },
+  "logging": {
+    "log_dir": "/data/rhq/AgroGNN_prediction/results/exp_simplified_encoder/ablation/no_temporal_encoder/logs/",
+    "log_level": "INFO"
+  }
+}
